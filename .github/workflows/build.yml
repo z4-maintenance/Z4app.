@@ -10,7 +10,7 @@ jobs:
 
       - name: Unpack and clean project
         run: |
-          unzip -o "z4 Maintenance.zip"
+          unzip -o "*.zip"
           if [ -d "z4 Maintenance" ]; then mv "z4 Maintenance"/* . ; fi
           rm -f capacitor.config.json Config.XML VoltBuilder.json
 
