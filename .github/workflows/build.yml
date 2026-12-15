@@ -1,4 +1,4 @@
-name: Build Android APK
+APK
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -16,8 +16,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
       - name: Build APK
         run: |
           GRADLE_DIR=$(dirname "$(find src_project -name "gradlew" | head -n 1)")
