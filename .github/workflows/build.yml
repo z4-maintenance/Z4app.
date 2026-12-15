@@ -1,31 +1,26 @@
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
+name: Build Android APK
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Unpack and clean project
+      - name: Unpack ZIP
         run: |
           unzip -o "*.zip"
-          if [ -d "z4 Maintenance" ]; then mv "z4 Maintenance"/* . ; fi
+          find . -mindepth 2 -maxdepth 2 -name "gradlew" -exec sh -c 'mv "$(dirname "{}")"/* .' \;
           rm -f capacitor.config.json Config.XML VoltBuilder.json
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
-
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
-
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Build APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
